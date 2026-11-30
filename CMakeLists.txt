@@ -2,7 +2,8 @@ cmake_minimum_required (VERSION 3.25)
 
 project (calculisto_array
     VERSION 0.1.1
-    DESCRIPTION "A C++20 array type with arithmetic operators and math functions"
+    DESCRIPTION
+        "A C++20 array type with arithmetic operators and math functions"
     LANGUAGES CXX
 )
 
@@ -21,7 +22,10 @@ target_compile_features (calculisto_array INTERFACE cxx_std_20)
 # Installation, for use with find_package (calculisto_array): by default only
 # when this is the main project, not when it is used by another one
 # (add_subdirectory, FetchContent).
-option (CALCULISTO_ARRAY_INSTALL "Generate the installation rules" ${PROJECT_IS_TOP_LEVEL})
+option (CALCULISTO_ARRAY_INSTALL
+    "Generate the installation rules"
+    ${PROJECT_IS_TOP_LEVEL}
+)
 if (CALCULISTO_ARRAY_INSTALL)
     include (CMakePackageConfigHelpers)
     # Header-only, so independent of the architecture: under share/.
